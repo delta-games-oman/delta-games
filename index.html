@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Games | ألعاب دلتا</title>
+<meta name="description" content="Delta Games — كل ألعاب دلتا في رابط واحد. DELTA STRIKE, PARTY, Online, STUDY والمزيد. من دلتا للاستثمار.">
+<meta property="og:title" content="Delta Games | ألعاب دلتا">
+<meta property="og:description" content="كل ألعاب دلتا في رابط واحد — العب من موبايلك أو الكمبيوتر، من غير تسطيب.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<style>
+:root{--navy:#0a1f44;--navy2:#0d2a5c;--gold:#c9a227;--gold2:#e8c85a;--card:#10294f;--text:#fff;--muted:#c7d3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,var(--navy2),var(--navy));color:var(--text);min-height:100vh}
+header{text-align:center;padding:28px 16px 8px}
+.logo{background:#fff;border-radius:18px;padding:10px 18px;display:inline-block}
+.logo img{height:86px;display:block}
+h1{font-size:clamp(34px,7vw,56px);letter-spacing:1px;margin:16px 0 4px}
+h1 span{color:var(--gold2)}
+.sub{color:var(--muted);font-size:clamp(15px,3.4vw,19px)}
+.lang{position:fixed;top:14px;inset-inline-end:14px;background:var(--gold);color:var(--navy);border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;cursor:pointer;z-index:5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1080px;margin:26px auto;padding:0 16px}
+.card{background:linear-gradient(160deg,var(--card),#0b2148);border:1.5px solid rgba(201,162,39,.55);border-radius:20px;padding:22px 18px;text-decoration:none;color:var(--text);display:block;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold2)}
+.icon{font-size:44px;line-height:1}
+.card h2{font-size:23px;margin:12px 0 6px;letter-spacing:.5px}
+.card p{color:var(--muted);font-size:15px;line-height:1.65;min-height:50px}
+.play{display:inline-block;margin-top:14px;background:var(--gold);color:var(--navy);font-weight:800;border-radius:999px;padding:10px 26px;font-size:16px}
+.badge{display:inline-block;margin-top:12px;margin-inline-start:8px;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:10px 16px 34px;font-size:15px;line-height:1.9}
+footer a{color:var(--gold2);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<button class="lang" id="langBtn" onclick="toggleLang()">English</button>
+<header>
+  <div class="logo"><img src="logo.png" alt="Delta Investment"></div>
+  <h1>DELTA <span>GAMES</span></h1>
+  <p class="sub" data-ar="كل ألعاب دلتا في رابط واحد — العب من موبايلك أو الكمبيوتر، من غير تسطيب" data-en="All Delta games in one link — play on your phone or computer, no install">كل ألعاب دلتا في رابط واحد — العب من موبايلك أو الكمبيوتر، من غير تسطيب</p>
+</header>
+
+<main class="grid">
+  <!-- host: vercel (live) -->
+  <a class="card" data-host="vercel" href="https://delta-strike-chi.vercel.app">
+    <div class="icon">🎯</div><h2>DELTA STRIKE</h2>
+    <p data-ar="قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق." data-en="3D military shooter: sniper, city, port and desert maps, team vs team.">قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق.</p>
+    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span><span class="badge" data-ar="الأقوى" data-en="Flagship">الأقوى</span>
+  </a>
+
+  <!-- host: vercel (live) -->
+  <a class="card" data-host="vercel" href="https://delta-online-seven.vercel.app">
+    <div class="icon">🌐</div><h2>DELTA Online</h2>
+    <p data-ar="حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين." data-en="Your account and level, invite rooms to play online with friends.">حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين.</p>
+    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span><span class="badge" data-ar="أونلاين" data-en="Online">أونلاين</span>
+  </a>
+
+  <!-- host: vercel (live) -->
+  <a class="card" data-host="vercel" href="https://delta-party.vercel.app">
+    <div class="icon">🎈</div><h2>DELTA PARTY</h2>
+    <p data-ar="ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل." data-en="Mini-games for girls and family, 1–4 players on the same phone.">ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل.</p>
+    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+  </a>
+
+  <!-- host: vercel (live) -->
+  <a class="card" data-host="vercel" href="https://delta-study.vercel.app">
+    <div class="icon">📚</div><h2>DELTA STUDY</h2>
+    <p data-ar="غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك." data-en="Study rooms with points, coins and challenges — study, earn, decorate.">غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك.</p>
+    <span class="play" data-ar="ابدأ المذاكرة" data-en="Start studying">ابدأ المذاكرة</span>
+  </a>
+
+  <!-- host: muse.ai share link (internal note: move to Vercel later) -->
+  <a class="card" data-host="muse-share" href="https://muse.ai/s/l-b-shbh-fwrtnyt-px074xuxszca4xl/__vYQv_talfl0L9gcNMyVQi0QvguHlvPIUIrJP_It_Y">
+    <div class="icon">🏆</div><h2>DELTA ROYALE</h2>
+    <p data-ar="باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف." data-en="Colourful battle royale: build, loot weapons, be the last one standing.">باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف.</p>
+    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+  </a>
+
+  <!-- host: muse.ai share link (internal note: move to Vercel later) -->
+  <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-defense-xrxo75qxlxcfxrgv/B-UEz9tHw4PoTwtBrLQS0PyyRvIIfmwrCylxE9bSqsw">
+    <div class="icon">🧱</div><h2>DELTA DEFENSE</h2>
+    <p data-ar="دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود." data-en="Defend your base from zombies: earn gold, build walls, towers and soldiers.">دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود.</p>
+    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+  </a>
+
+  <!-- host: muse.ai share link (internal note: move to Vercel later) -->
+  <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-speed-xgxq76xexhcxjqwxu/7tW-d4nyc_86dktiZ2XANs903PWrES8QDpczMOzE87U">
+    <div class="icon">⚡</div><h2>DELTA SPEED</h2>
+    <p data-ar="اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس." data-en="Train, get faster, fly through the rings and win trophies.">اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس.</p>
+    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+  </a>
+
+  <!-- host: muse.ai share link (internal note: move to Vercel later) -->
+  <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-ninja-xbxm771o3y5jxf/45wjiKrTxC90272zEHAzdLiZeL3Z7TAPi2cLgIfLHvU">
+    <div class="icon">🥷</div><h2>DELTA NINJA</h2>
+    <p data-ar="اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار." data-en="Train and gain power, worlds, weapons, tournaments, flame form.">اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار.</p>
+    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+  </a>
+</main>
+
+<footer>
+  <div data-ar="Delta Games، من دلتا للاستثمار" data-en="Delta Games, from Delta Investment">Delta Games، من دلتا للاستثمار</div>
+  <a href="tel:+96891409640">+968 9140 9640</a>
+</footer>
+
+<script>
+let lang='ar';
+function toggleLang(){
+  lang = lang==='ar' ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = lang==='ar' ? 'English' : 'عربي';
+  document.querySelectorAll('[data-ar]').forEach(el=>{ el.textContent = el.dataset[lang]; });
+}
+</script>
+</body>
+</html>
