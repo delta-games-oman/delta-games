@@ -10,97 +10,464 @@
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png">
 <style>
-:root{--navy:#0a1f44;--navy2:#0d2a5c;--gold:#c9a227;--gold2:#e8c85a;--card:#10294f;--text:#fff;--muted:#c7d3ea}
+:root{
+  --navy:#071633;--navy2:#0a1f44;--navy3:#0d2a5c;
+  --gold:#c9a227;--gold2:#e8c85a;--gold3:#f6e27a;
+  --card:#0e2650;--text:#fff;--muted:#c7d3ea;
+  --radius:22px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,var(--navy2),var(--navy));color:var(--text);min-height:100vh}
-header{text-align:center;padding:28px 16px 8px}
-.logo{background:#fff;border-radius:18px;padding:10px 18px;display:inline-block}
-.logo img{height:86px;display:block}
-h1{font-size:clamp(34px,7vw,56px);letter-spacing:1px;margin:16px 0 4px}
-h1 span{color:var(--gold2)}
-.sub{color:var(--muted);font-size:clamp(15px,3.4vw,19px)}
-.lang{position:fixed;top:14px;inset-inline-end:14px;background:var(--gold);color:var(--navy);border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px;cursor:pointer;z-index:5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1080px;margin:26px auto;padding:0 16px}
-.card{background:linear-gradient(160deg,var(--card),#0b2148);border:1.5px solid rgba(201,162,39,.55);border-radius:20px;padding:22px 18px;text-decoration:none;color:var(--text);display:block;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-4px);border-color:var(--gold2)}
-.icon{font-size:44px;line-height:1}
-.card h2{font-size:23px;margin:12px 0 6px;letter-spacing:.5px}
-.card p{color:var(--muted);font-size:15px;line-height:1.65;min-height:50px}
-.play{display:inline-block;margin-top:14px;background:var(--gold);color:var(--navy);font-weight:800;border-radius:999px;padding:10px 26px;font-size:16px}
-.badge{display:inline-block;margin-top:12px;margin-inline-start:8px;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
-footer{text-align:center;color:var(--muted);padding:10px 16px 34px;font-size:15px;line-height:1.9}
-footer a{color:var(--gold2);text-decoration:none;font-weight:700}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:var(--navy);color:var(--text);min-height:100vh;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:var(--navy)}
+
+/* ---------- background fx ---------- */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 85% -10%,rgba(201,162,39,.20),transparent 60%),
+    radial-gradient(1000px 640px at 8% 0%,rgba(38,92,196,.35),transparent 62%),
+    linear-gradient(180deg,var(--navy3) 0%,var(--navy2) 42%,var(--navy) 100%);
+}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(140,175,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(140,175,255,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75;animation:float 9s ease-in-out infinite}
+.orb.a{width:9px;height:9px;background:var(--gold2);top:16%;inset-inline-start:12%;box-shadow:0 0 22px 4px rgba(232,200,90,.55)}
+.orb.b{width:6px;height:6px;background:#7fb0ff;top:30%;inset-inline-end:16%;animation-delay:-3s;box-shadow:0 0 18px 3px rgba(127,176,255,.5)}
+.orb.c{width:5px;height:5px;background:var(--gold3);top:9%;inset-inline-end:32%;animation-delay:-6s;box-shadow:0 0 16px 3px rgba(246,226,122,.5)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* ---------- language button ---------- */
+.lang{position:fixed;top:14px;inset-inline-end:14px;z-index:20;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--navy);
+  border:0;border-radius:999px;padding:9px 20px;font-weight:800;font-size:15px;cursor:pointer;
+  box-shadow:0 6px 20px rgba(201,162,39,.4);transition:transform .15s}
+.lang:hover{transform:translateY(-2px)}
+.lang:active{transform:scale(.96)}
+
+/* ---------- hero ---------- */
+header{position:relative;text-align:center;padding:52px 18px 10px;max-width:920px;margin:0 auto}
+.logo{display:inline-block;background:#fff;border-radius:20px;padding:12px 22px;
+  box-shadow:0 0 0 2px rgba(232,200,90,.75),0 18px 44px rgba(0,0,0,.5),0 0 54px rgba(201,162,39,.35);
+  animation:rise .7s ease both}
+.logo img{height:88px;display:block}
+.kicker{margin-top:26px;color:var(--gold2);font-weight:800;letter-spacing:3px;font-size:13px;text-transform:uppercase;animation:rise .7s .08s ease both}
+h1{font-size:clamp(44px,10vw,84px);line-height:1.05;font-weight:900;letter-spacing:1px;margin:8px 0 6px;animation:rise .7s .14s ease both}
+h1 .gold{background:linear-gradient(92deg,var(--gold) 0%,var(--gold3) 48%,var(--gold) 100%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 4.5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.sub{color:var(--muted);font-size:clamp(16px,3.8vw,21px);line-height:1.7;max-width:640px;margin:0 auto;animation:rise .7s .2s ease both}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;animation:rise .7s .28s ease both}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+  background:rgba(13,42,92,.72);border:1px solid rgba(232,200,90,.45);color:#eaf0ff;
+  font-size:14.5px;font-weight:700;backdrop-filter:blur(4px)}
+.chip svg{width:17px;height:17px;flex:none}
+.chip b{color:var(--gold2)}
+.cta{display:inline-block;margin-top:28px;text-decoration:none;font-weight:900;font-size:18px;
+  color:var(--navy);background:linear-gradient(180deg,var(--gold3),var(--gold));
+  padding:15px 42px;border-radius:999px;box-shadow:0 12px 32px rgba(201,162,39,.45);
+  transition:transform .15s,box-shadow .15s;animation:rise .7s .36s ease both}
+.cta:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(201,162,39,.55)}
+.cta:active{transform:scale(.97)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- section title ---------- */
+.section{max-width:1120px;margin:44px auto 4px;padding:0 18px;display:flex;align-items:center;gap:14px}
+.section h2{font-size:clamp(22px,5vw,30px);font-weight:900;white-space:nowrap}
+.section h2 span{color:var(--gold2)}
+.section .line{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(232,200,90,.8),transparent)}
+[dir="ltr"] .section .line{background:linear-gradient(90deg,transparent,rgba(232,200,90,.8))}
+
+/* ---------- grid & cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:20px;
+  max-width:1120px;margin:22px auto 10px;padding:0 18px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--text);
+  background:linear-gradient(165deg,#122c5c,#0a1f44 72%);
+  border:1.5px solid rgba(201,162,39,.5);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  opacity:0;transform:translateY(26px)}
+.card.in{opacity:1;transform:none;transition:transform .5s ease,opacity .5s ease,border-color .22s ease,box-shadow .22s ease}
+.card.in:hover{transform:translateY(-7px);border-color:var(--gold2);
+  box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 0 1px rgba(232,200,90,.35),0 0 34px rgba(201,162,39,.22)}
+.card:active{transform:scale(.985)}
+.cover{position:relative;height:158px;overflow:hidden;flex:none}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .45s ease}
+.card:hover .cover svg{transform:scale(1.07)}
+.cover::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 46%,rgba(7,22,51,.88) 100%)}
+.shine{position:absolute;top:0;bottom:0;width:55%;z-index:2;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
+  transform:translateX(240%) skewX(-18deg);transition:transform .7s ease}
+[dir="ltr"] .shine{transform:translateX(-240%) skewX(-18deg)}
+.card:hover .shine{transform:translateX(-60%) skewX(-18deg)}
+[dir="ltr"] .card:hover .shine{transform:translateX(160%) skewX(-18deg)}
+.badge{position:absolute;top:13px;inset-inline-start:13px;z-index:3;
+  background:linear-gradient(180deg,var(--gold3),var(--gold));color:var(--navy);
+  border-radius:999px;padding:5px 14px;font-size:13px;font-weight:900;
+  box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.badge.live{background:linear-gradient(180deg,#3ddc84,#17a85c);color:#04240f}
+.badge .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#04240f;
+  margin-inline-end:6px;vertical-align:1px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.genre{position:absolute;bottom:11px;inset-inline-start:15px;z-index:3;color:var(--gold2);
+  font-size:12.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.body{padding:16px 19px 20px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:24px;font-weight:900;letter-spacing:.6px}
+.card p{color:var(--muted);font-size:15px;line-height:1.7;margin-top:7px;flex:1}
+.row{display:flex;align-items:center;gap:10px;margin-top:17px}
+.play{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  background:linear-gradient(180deg,var(--gold3),var(--gold));color:var(--navy);
+  font-weight:900;border-radius:999px;padding:11px 24px;font-size:16px;
+  box-shadow:0 8px 20px rgba(201,162,39,.35);transition:transform .15s,box-shadow .15s}
+.card:hover .play{transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,162,39,.5)}
+.play svg{width:15px;height:15px}
+[dir="rtl"] .play svg{transform:scaleX(-1)}
+.meta{color:#93a9d4;font-size:13px;font-weight:700}
+
+/* featured STRIKE */
+.card.featured{grid-column:span 2}
+.card.featured .cover{height:216px}
+.card.featured h3{font-size:32px}
+.card.featured p{font-size:16.5px;max-width:560px}
+@media(max-width:640px){
+  .card.featured{grid-column:span 1}
+  .card.featured .cover{height:190px}
+  .logo img{height:72px}
+  header{padding-top:64px}
+}
+
+/* ---------- footer ---------- */
+footer{text-align:center;color:var(--muted);padding:36px 18px 44px;font-size:15.5px;line-height:2}
+footer .brand{color:#fff;font-weight:900;font-size:18px}
+footer .brand span{color:var(--gold2)}
+footer a.phone{display:inline-flex;align-items:center;gap:9px;margin-top:8px;
+  color:var(--gold2);text-decoration:none;font-weight:900;font-size:19px;direction:ltr;
+  border:1.5px solid rgba(201,162,39,.55);border-radius:999px;padding:9px 24px;
+  background:rgba(13,42,92,.6);transition:transform .15s,border-color .15s}
+footer a.phone:hover{transform:translateY(-2px);border-color:var(--gold2)}
+footer a.phone svg{width:18px;height:18px}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span></div>
 <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
+
 <header>
   <div class="logo"><img src="logo.png" alt="Delta Investment"></div>
-  <h1>DELTA <span>GAMES</span></h1>
+  <p class="kicker" data-ar="من دلتا للاستثمار" data-en="From Delta Investment">من دلتا للاستثمار</p>
+  <h1>DELTA <span class="gold">GAMES</span></h1>
   <p class="sub" data-ar="كل ألعاب دلتا في رابط واحد — العب من موبايلك أو الكمبيوتر، من غير تسطيب" data-en="All Delta games in one link — play on your phone or computer, no install">كل ألعاب دلتا في رابط واحد — العب من موبايلك أو الكمبيوتر، من غير تسطيب</p>
+  <div class="chips">
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c85a" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h4M8 10v4M15.5 13.5h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6A3 3 0 0 0 7.3 17l1.6-2h6.2l1.6 2a3 3 0 0 0 4.3-1.8l.9-4.6A4.7 4.7 0 0 0 17.3 5Z"/></svg><b>8</b>&nbsp;<span data-ar="ألعاب" data-en="games">ألعاب</span></span>
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c85a" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span data-ar="موبايل وكمبيوتر" data-en="Phone &amp; computer">موبايل وكمبيوتر</span></span>
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c85a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg><span data-ar="من غير تسطيب" data-en="No install">من غير تسطيب</span></span>
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c85a" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg><span data-ar="لعب أونلاين مع أصحابك" data-en="Online with friends">لعب أونلاين مع أصحابك</span></span>
+  </div>
+  <a class="cta" href="#games" data-ar="اختار لعبتك والعب" data-en="Pick your game &amp; play">اختار لعبتك والعب</a>
 </header>
 
+<div class="section" id="games">
+  <h2><span data-ar="ألعاب" data-en="Delta">ألعاب</span> <span data-ar="دلتا" data-en="Games">دلتا</span></h2>
+  <div class="line"></div>
+</div>
+
 <main class="grid">
+
   <!-- host: vercel (live) -->
-  <a class="card" data-host="vercel" href="https://delta-strike-chi.vercel.app">
-    <div class="icon">🎯</div><h2>DELTA STRIKE</h2>
-    <p data-ar="قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق." data-en="3D military shooter: sniper, city, port and desert maps, team vs team.">قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق.</p>
-    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span><span class="badge" data-ar="الأقوى" data-en="Flagship">الأقوى</span>
+  <a class="card featured" data-host="vercel" href="https://delta-strike-chi.vercel.app">
+    <div class="cover">
+      <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gStrike" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3a1408"/><stop offset=".55" stop-color="#8a3b12"/><stop offset="1" stop-color="#d98a2b"/>
+        </linearGradient></defs>
+        <rect width="640" height="240" fill="url(#gStrike)"/>
+        <circle cx="520" cy="58" r="34" fill="#f6c453" opacity=".9"/>
+        <circle cx="520" cy="58" r="52" fill="#f6c453" opacity=".18"/>
+        <g fill="#1c0d05">
+          <rect x="0" y="150" width="70" height="90"/><rect x="78" y="118" width="54" height="122"/>
+          <rect x="140" y="160" width="84" height="80"/><rect x="232" y="96" width="46" height="144"/>
+          <rect x="286" y="142" width="96" height="98"/><rect x="392" y="122" width="52" height="118"/>
+          <rect x="452" y="166" width="80" height="74"/><rect x="540" y="132" width="100" height="108"/>
+        </g>
+        <g fill="#ffd98a" opacity=".85">
+          <rect x="92" y="134" width="8" height="10"/><rect x="108" y="152" width="8" height="10"/>
+          <rect x="246" y="114" width="8" height="10"/><rect x="246" y="140" width="8" height="10"/>
+          <rect x="312" y="160" width="9" height="11"/><rect x="336" y="182" width="9" height="11"/>
+          <rect x="408" y="140" width="8" height="10"/><rect x="566" y="150" width="9" height="11"/>
+          <rect x="592" y="172" width="9" height="11"/><rect x="24" y="168" width="8" height="10"/>
+        </g>
+        <g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round">
+          <circle cx="150" cy="78" r="42"/>
+          <path d="M150 18v34M150 104v34M90 78h34M176 78h34"/>
+        </g>
+        <circle cx="150" cy="78" r="6" fill="#ff4d4d"/>
+      </svg>
+      <span class="shine"></span>
+      <span class="badge" data-ar="الأقوى" data-en="Flagship">الأقوى</span>
+      <span class="genre">3D Shooter</span>
+    </div>
+    <div class="body">
+      <h3>DELTA STRIKE</h3>
+      <p data-ar="قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق." data-en="3D military shooter: sniper, city, port and desert maps, team vs team.">قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <span class="meta" data-ar="فريق ضد فريق" data-en="Team vs team">فريق ضد فريق</span>
+      </div>
+    </div>
   </a>
 
   <!-- host: vercel (live) -->
   <a class="card" data-host="vercel" href="https://delta-online-seven.vercel.app">
-    <div class="icon">🌐</div><h2>DELTA Online</h2>
-    <p data-ar="حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين." data-en="Your account and level, invite rooms to play online with friends.">حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين.</p>
-    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span><span class="badge" data-ar="أونلاين" data-en="Online">أونلاين</span>
+    <div class="cover">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gOnline" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#062a4a"/><stop offset=".6" stop-color="#0b5e8a"/><stop offset="1" stop-color="#12a5c4"/>
+        </linearGradient></defs>
+        <rect width="400" height="200" fill="url(#gOnline)"/>
+        <g stroke="#bfe9ff" stroke-width="2" opacity=".55">
+          <path d="M200 100 92 52M200 100 316 46M200 100 70 150M200 100 330 148M92 52 316 46M70 150 330 148"/>
+        </g>
+        <circle cx="200" cy="100" r="56" fill="none" stroke="#eaf7ff" stroke-width="4"/>
+        <ellipse cx="200" cy="100" rx="26" ry="56" fill="none" stroke="#eaf7ff" stroke-width="3"/>
+        <path d="M144 100h112M156 68h88M156 132h88" stroke="#eaf7ff" stroke-width="3" fill="none"/>
+        <g fill="#f6e27a"><circle cx="92" cy="52" r="9"/><circle cx="316" cy="46" r="9"/><circle cx="70" cy="150" r="9"/><circle cx="330" cy="148" r="9"/></g>
+        <g fill="#fff"><circle cx="92" cy="52" r="3.5"/><circle cx="316" cy="46" r="3.5"/><circle cx="70" cy="150" r="3.5"/><circle cx="330" cy="148" r="3.5"/></g>
+      </svg>
+      <span class="shine"></span>
+      <span class="badge live"><span class="dot"></span><span data-ar="أونلاين" data-en="Online">أونلاين</span></span>
+      <span class="genre">Multiplayer</span>
+    </div>
+    <div class="body">
+      <h3>DELTA Online</h3>
+      <p data-ar="حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين." data-en="Your account and level, invite rooms to play online with friends.">حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <span class="meta" data-ar="غرف بدعوة" data-en="Invite rooms">غرف بدعوة</span>
+      </div>
+    </div>
   </a>
 
   <!-- host: vercel (live) -->
   <a class="card" data-host="vercel" href="https://delta-party.vercel.app">
-    <div class="icon">🎈</div><h2>DELTA PARTY</h2>
-    <p data-ar="ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل." data-en="Mini-games for girls and family, 1–4 players on the same phone.">ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل.</p>
-    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+    <div class="cover">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gParty" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4a0e4e"/><stop offset=".55" stop-color="#a4136e"/><stop offset="1" stop-color="#f0568c"/>
+        </linearGradient></defs>
+        <rect width="400" height="200" fill="url(#gParty)"/>
+        <g stroke="#fff" stroke-width="2" fill="none" opacity=".65">
+          <path d="M110 108q-8 34 4 62M200 88q8 40-2 82M292 112q10 30 0 58"/>
+        </g>
+        <ellipse cx="110" cy="76" rx="38" ry="46" fill="#ffd93d"/>
+        <ellipse cx="200" cy="54" rx="42" ry="50" fill="#ff6b9d"/>
+        <ellipse cx="292" cy="80" rx="36" ry="44" fill="#4dd0e1"/>
+        <g fill="#fff" opacity=".55">
+          <ellipse cx="96" cy="58" rx="10" ry="17" transform="rotate(-18 96 58)"/>
+          <ellipse cx="185" cy="35" rx="11" ry="18" transform="rotate(-18 185 35)"/>
+          <ellipse cx="279" cy="63" rx="9" ry="15" transform="rotate(-18 279 63)"/>
+        </g>
+        <g fill="#ffe9f4">
+          <circle cx="52" cy="40" r="4"/><circle cx="350" cy="34" r="4"/><circle cx="330" cy="168" r="4"/>
+          <rect x="150" y="150" width="10" height="5" rx="2" transform="rotate(30 155 152)"/>
+          <rect x="240" y="132" width="10" height="5" rx="2" transform="rotate(-24 245 134)"/>
+          <rect x="60" y="130" width="10" height="5" rx="2" transform="rotate(48 65 132)"/>
+        </g>
+      </svg>
+      <span class="shine"></span>
+      <span class="genre">Party</span>
+    </div>
+    <div class="body">
+      <h3>DELTA PARTY</h3>
+      <p data-ar="ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل." data-en="Mini-games for girls and family, 1–4 players on the same phone.">ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <span class="meta" data-ar="١–٤ لاعبين" data-en="1–4 players">١–٤ لاعبين</span>
+      </div>
+    </div>
   </a>
 
   <!-- host: vercel (live) -->
   <a class="card" data-host="vercel" href="https://delta-study.vercel.app">
-    <div class="icon">📚</div><h2>DELTA STUDY</h2>
-    <p data-ar="غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك." data-en="Study rooms with points, coins and challenges — study, earn, decorate.">غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك.</p>
-    <span class="play" data-ar="ابدأ المذاكرة" data-en="Start studying">ابدأ المذاكرة</span>
+    <div class="cover">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gStudy" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#06332a"/><stop offset=".6" stop-color="#0b6e4f"/><stop offset="1" stop-color="#1fae7a"/>
+        </linearGradient></defs>
+        <rect width="400" height="200" fill="url(#gStudy)"/>
+        <circle cx="322" cy="46" r="26" fill="#f6e27a" opacity=".25"/>
+        <path d="M322 22l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2 6-14Z" fill="#f6e27a"/>
+        <path d="M200 62c-26-16-62-18-92-8v96c30-10 66-8 92 8 26-16 62-18 92-8V54c-30-10-66-8-92 8Z" fill="#fdf6e0"/>
+        <path d="M200 62v96" stroke="#d9c48f" stroke-width="4"/>
+        <g stroke="#9db8a8" stroke-width="5" stroke-linecap="round">
+          <path d="M128 82h48M128 104h48M128 126h34M224 82h48M224 104h48M224 126h34"/>
+        </g>
+        <circle cx="92" cy="160" r="17" fill="#f2c94c"/><circle cx="92" cy="160" r="12" fill="none" stroke="#b8860b" stroke-width="3"/>
+        <path d="M92 152v16M87 156h7a3.5 3.5 0 0 1 0 7h-5" stroke="#8a6508" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="shine"></span>
+      <span class="genre">Study</span>
+    </div>
+    <div class="body">
+      <h3>DELTA STUDY</h3>
+      <p data-ar="غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك." data-en="Study rooms with points, coins and challenges — study, earn, decorate.">غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="ابدأ المذاكرة" data-en="Start studying">ابدأ المذاكرة</span></span>
+        <span class="meta" data-ar="نقاط وتحديات" data-en="Points &amp; challenges">نقاط وتحديات</span>
+      </div>
+    </div>
   </a>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
   <a class="card" data-host="muse-share" href="https://muse.ai/s/l-b-shbh-fwrtnyt-px074xuxszca4xl/__vYQv_talfl0L9gcNMyVQi0QvguHlvPIUIrJP_It_Y">
-    <div class="icon">🏆</div><h2>DELTA ROYALE</h2>
-    <p data-ar="باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف." data-en="Colourful battle royale: build, loot weapons, be the last one standing.">باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف.</p>
-    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+    <div class="cover">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gRoyale" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2a1060"/><stop offset=".55" stop-color="#6a2fb8"/><stop offset="1" stop-color="#b45ae0"/>
+        </linearGradient></defs>
+        <rect width="400" height="200" fill="url(#gRoyale)"/>
+        <circle cx="200" cy="104" r="78" fill="none" stroke="#e9d5ff" stroke-width="4" stroke-dasharray="10 9" opacity=".8"/>
+        <path d="M128 128 148 66l34 34 18-48 18 48 34-34 20 62Z" fill="#f2c94c"/>
+        <rect x="128" y="128" width="144" height="18" rx="6" fill="#d9a521"/>
+        <g fill="#fff"><circle cx="148" cy="58" r="8"/><circle cx="200" cy="44" r="9"/><circle cx="252" cy="58" r="8"/></g>
+        <circle cx="200" cy="137" r="6" fill="#7c3aed"/>
+        <g fill="#e9d5ff"><circle cx="66" cy="44" r="3.5"/><circle cx="338" cy="52" r="3.5"/><circle cx="316" cy="160" r="3.5"/><circle cx="84" cy="162" r="3.5"/></g>
+      </svg>
+      <span class="shine"></span>
+      <span class="genre">Battle Royale</span>
+    </div>
+    <div class="body">
+      <h3>DELTA ROYALE</h3>
+      <p data-ar="باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف." data-en="Colourful battle royale: build, loot weapons, be the last one standing.">باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <span class="meta" data-ar="آخر واحد واقف" data-en="Last one standing">آخر واحد واقف</span>
+      </div>
+    </div>
   </a>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
   <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-defense-xrxo75qxlxcfxrgv/B-UEz9tHw4PoTwtBrLQS0PyyRvIIfmwrCylxE9bSqsw">
-    <div class="icon">🧱</div><h2>DELTA DEFENSE</h2>
-    <p data-ar="دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود." data-en="Defend your base from zombies: earn gold, build walls, towers and soldiers.">دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود.</p>
-    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+    <div class="cover">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gDefense" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#101d10"/><stop offset=".6" stop-color="#274d1e"/><stop offset="1" stop-color="#4c8a2e"/>
+        </linearGradient></defs>
+        <rect width="400" height="200" fill="url(#gDefense)"/>
+        <circle cx="70" cy="44" r="24" fill="#e8f5d8" opacity=".9"/>
+        <circle cx="82" cy="38" r="20" fill="#1d3d17"/>
+        <g fill="#3a2c1c">
+          <rect x="96" y="128" width="208" height="58"/>
+          <rect x="96" y="108" width="30" height="24"/><rect x="146" y="108" width="30" height="24"/>
+          <rect x="196" y="108" width="30" height="24"/><rect x="246" y="108" width="30" height="24"/>
+          <rect x="286" y="108" width="18" height="24"/>
+        </g>
+        <g stroke="#241a0f" stroke-width="4"><path d="M96 152h208M140 128v24M196 152v34M252 128v24"/></g>
+        <path d="M200 34l42 14v34c0 30-18 48-42 60-24-12-42-30-42-60V48l42-14Z" fill="#c9a227"/>
+        <path d="M200 46l30 10v26c0 22-13 36-30 46-17-10-30-24-30-46V56l30-10Z" fill="#0a1f44"/>
+        <path d="M186 88l10 10 20-22" stroke="#f6e27a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="shine"></span>
+      <span class="genre">Tower Defense</span>
+    </div>
+    <div class="body">
+      <h3>DELTA DEFENSE</h3>
+      <p data-ar="دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود." data-en="Defend your base from zombies: earn gold, build walls, towers and soldiers.">دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <span class="meta" data-ar="ابني ودافع" data-en="Build &amp; defend">ابني ودافع</span>
+      </div>
+    </div>
   </a>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
   <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-speed-xgxq76xexhcxjqwxu/7tW-d4nyc_86dktiZ2XANs903PWrES8QDpczMOzE87U">
-    <div class="icon">⚡</div><h2>DELTA SPEED</h2>
-    <p data-ar="اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس." data-en="Train, get faster, fly through the rings and win trophies.">اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس.</p>
-    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+    <div class="cover">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gSpeed" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#081c4d"/><stop offset=".55" stop-color="#1246b8"/><stop offset="1" stop-color="#29b6f6"/>
+        </linearGradient></defs>
+        <rect width="400" height="200" fill="url(#gSpeed)"/>
+        <g stroke="#bfe6ff" stroke-width="6" stroke-linecap="round" opacity=".8">
+          <path d="M28 56h86M14 92h70M36 128h92"/>
+        </g>
+        <circle cx="296" cy="66" r="34" fill="none" stroke="#f6e27a" stroke-width="9"/>
+        <circle cx="338" cy="126" r="24" fill="none" stroke="#ff8a5c" stroke-width="8"/>
+        <path d="M216 18 146 116h46l-18 68 84-106h-50l8-60Z" fill="#ffd93d" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <span class="shine"></span>
+      <span class="genre">Speed</span>
+    </div>
+    <div class="body">
+      <h3>DELTA SPEED</h3>
+      <p data-ar="اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس." data-en="Train, get faster, fly through the rings and win trophies.">اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <span class="meta" data-ar="حلقات وكؤوس" data-en="Rings &amp; trophies">حلقات وكؤوس</span>
+      </div>
+    </div>
   </a>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
   <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-ninja-xbxm771o3y5jxf/45wjiKrTxC90272zEHAzdLiZeL3Z7TAPi2cLgIfLHvU">
-    <div class="icon">🥷</div><h2>DELTA NINJA</h2>
-    <p data-ar="اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار." data-en="Train and gain power, worlds, weapons, tournaments, flame form.">اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار.</p>
-    <span class="play" data-ar="العب الآن" data-en="Play now">العب الآن</span>
+    <div class="cover">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gNinja" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#160a0a"/><stop offset=".55" stop-color="#4d0f14"/><stop offset="1" stop-color="#a31f24"/>
+        </linearGradient></defs>
+        <rect width="400" height="200" fill="url(#gNinja)"/>
+        <circle cx="316" cy="56" r="38" fill="#f5e6c8"/>
+        <circle cx="316" cy="56" r="52" fill="#f5e6c8" opacity=".15"/>
+        <g fill="#12060a">
+          <path d="M0 200 60 138h44l10-26h16l10 26h60v62Z"/>
+          <path d="M236 200v-44h34l8-20h14l8 20h100v44Z"/>
+        </g>
+        <g transform="translate(158 88)">
+          <path d="M0-58 14-14 58 0 14 14 0 58-14 14-58 0-14-14Z" fill="#d7dee9"/>
+          <path d="M0-58 14-14 0 0-14-14Z" fill="#9fb2c9"/>
+          <path d="M58 0 14 14 0 0 14-14Z" fill="#9fb2c9"/>
+          <circle r="13" fill="#2b3442"/><circle r="6" fill="#c9a227"/>
+        </g>
+        <g fill="#ffd9a0"><circle cx="52" cy="40" r="3"/><circle cx="110" cy="26" r="2.6"/><circle cx="238" cy="34" r="3"/></g>
+      </svg>
+      <span class="shine"></span>
+      <span class="genre">Ninja</span>
+    </div>
+    <div class="body">
+      <h3>DELTA NINJA</h3>
+      <p data-ar="اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار." data-en="Train and gain power, worlds, weapons, tournaments, flame form.">اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار.</p>
+      <div class="row">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <span class="meta" data-ar="قوة وبطولات" data-en="Power &amp; tournaments">قوة وبطولات</span>
+      </div>
+    </div>
   </a>
+
 </main>
 
 <footer>
+  <div class="brand">DELTA <span>GAMES</span></div>
   <div data-ar="Delta Games، من دلتا للاستثمار" data-en="Delta Games, from Delta Investment">Delta Games، من دلتا للاستثمار</div>
-  <a href="tel:+96891409640">+968 9140 9640</a>
+  <a class="phone" href="tel:+96891409640">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+    +968 9140 9640
+  </a>
 </footer>
 
 <script>
@@ -112,6 +479,18 @@ function toggleLang(){
   document.getElementById('langBtn').textContent = lang==='ar' ? 'English' : 'عربي';
   document.querySelectorAll('[data-ar]').forEach(el=>{ el.textContent = el.dataset[lang]; });
 }
+/* reveal cards on scroll */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      e.target.style.transitionDelay = (Math.min(i,3)*70)+'ms';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+      setTimeout(()=>{ e.target.style.transitionDelay='0ms'; },700);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
 </script>
 </body>
 </html>
