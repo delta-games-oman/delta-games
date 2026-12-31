@@ -159,6 +159,21 @@ footer a.phone svg{width:18px;height:18px}
   .card{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+.ratebox{border-top:1px solid rgba(232,200,90,.25);padding:14px 18px 18px;background:rgba(0,0,0,.18)}
+.stars{display:flex;gap:2px;direction:ltr;justify-content:flex-end}
+[dir="ltr"] .stars{justify-content:flex-start}
+.star{background:none;border:0;font-size:26px;cursor:pointer;color:#5a6b8c;padding:2px;line-height:1}
+.star.on{color:#e8c85a}
+.avg{color:var(--muted);font-size:14px;margin-top:4px}
+.clist{max-height:150px;overflow:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.comment{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;font-size:14px}
+.comment b{color:#e8c85a}
+.cform{display:flex;flex-direction:column;gap:8px}
+.cform input,.cform textarea{background:#0a1c3d;border:1px solid rgba(232,200,90,.35);border-radius:10px;color:#fff;padding:9px 11px;font:inherit;font-size:14px;width:100%;box-sizing:border-box}
+.cform button{background:linear-gradient(135deg,#e8c85a,#c9a227);border:0;border-radius:10px;padding:10px;font-weight:800;cursor:pointer;color:#071633}
+.msg{font-size:13px;color:#9fe8b0;min-height:16px}
+a.play{text-decoration:none}
 </style>
 </head>
 <body>
@@ -187,7 +202,7 @@ footer a.phone svg{width:18px;height:18px}
 <main class="grid">
 
   <!-- host: vercel (live) -->
-  <a class="card featured" data-host="vercel" href="https://delta-strike-chi.vercel.app">
+  <div class="card featured" data-host="vercel" data-game="strike" data-href="https://delta-strike-chi.vercel.app">
     <div class="cover">
       <img src="covers/strike.webp" alt="DELTA STRIKE" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -198,14 +213,14 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA STRIKE</h3>
       <p data-ar="قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق." data-en="3D military shooter: sniper, city, port and desert maps, team vs team.">قتال عسكري ثلاثي الأبعاد: قناص، خرائط مدينة وميناء وصحراء، وفريق ضد فريق.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <a class="play" href="https://delta-strike-chi.vercel.app"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
         <span class="meta" data-ar="فريق ضد فريق" data-en="Team vs team">فريق ضد فريق</span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- host: vercel (live) -->
-  <a class="card" data-host="vercel" href="https://delta-online-seven.vercel.app">
+  <div class="card" data-host="vercel" data-game="online" data-href="https://delta-online-seven.vercel.app">
     <div class="cover">
       <img src="covers/online.webp" alt="DELTA Online" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -216,14 +231,14 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA Online</h3>
       <p data-ar="حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين." data-en="Your account and level, invite rooms to play online with friends.">حسابك ومستواك، وغرف بدعوة تلعب فيها مع أصحابك أونلاين.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <a class="play" href="https://delta-online-seven.vercel.app"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
         <span class="meta" data-ar="غرف بدعوة" data-en="Invite rooms">غرف بدعوة</span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- host: vercel (live) -->
-  <a class="card" data-host="vercel" href="https://delta-party.vercel.app">
+  <div class="card" data-host="vercel" data-game="party" data-href="https://delta-party.vercel.app">
     <div class="cover">
       <img src="covers/party.webp" alt="DELTA PARTY" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -233,14 +248,14 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA PARTY</h3>
       <p data-ar="ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل." data-en="Mini-games for girls and family, 1–4 players on the same phone.">ألعاب صغيرة للبنات والعيلة، من لاعب لأربعة على نفس الموبايل.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <a class="play" href="https://delta-party.vercel.app"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
         <span class="meta" data-ar="١–٤ لاعبين" data-en="1–4 players">١–٤ لاعبين</span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- host: vercel (live) -->
-  <a class="card" data-host="vercel" href="https://delta-study.vercel.app">
+  <div class="card" data-host="vercel" data-game="study" data-href="https://delta-study.vercel.app">
     <div class="cover">
       <img src="covers/study.webp" alt="DELTA STUDY" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -250,14 +265,14 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA STUDY</h3>
       <p data-ar="غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك." data-en="Study rooms with points, coins and challenges — study, earn, decorate.">غرف مذاكرة بنقاط وعملات وتحديات — ذاكر واكسب وزين غرفتك.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="ابدأ المذاكرة" data-en="Start studying">ابدأ المذاكرة</span></span>
+        <a class="play" href="https://delta-study.vercel.app"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="ابدأ المذاكرة" data-en="Start studying">ابدأ المذاكرة</span></span>
         <span class="meta" data-ar="نقاط وتحديات" data-en="Points &amp; challenges">نقاط وتحديات</span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
-  <a class="card" data-host="muse-share" href="https://muse.ai/s/l-b-shbh-fwrtnyt-px074xuxszca4xl/__vYQv_talfl0L9gcNMyVQi0QvguHlvPIUIrJP_It_Y">
+  <div class="card" data-host="muse-share" data-game="royale" data-href="https://muse.ai/s/l-b-shbh-fwrtnyt-px074xuxszca4xl/__vYQv_talfl0L9gcNMyVQi0QvguHlvPIUIrJP_It_Y">
     <div class="cover">
       <img src="covers/royale.webp" alt="DELTA ROYALE" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -267,14 +282,14 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA ROYALE</h3>
       <p data-ar="باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف." data-en="Colourful battle royale: build, loot weapons, be the last one standing.">باتل رويال ملونة: ابني، اجمع أسلحة، وكن آخر واحد واقف.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <a class="play" href="https://muse.ai/s/l-b-shbh-fwrtnyt-px074xuxszca4xl/__vYQv_talfl0L9gcNMyVQi0QvguHlvPIUIrJP_It_Y"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
         <span class="meta" data-ar="آخر واحد واقف" data-en="Last one standing">آخر واحد واقف</span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
-  <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-defense-xrxo75qxlxcfxrgv/B-UEz9tHw4PoTwtBrLQS0PyyRvIIfmwrCylxE9bSqsw">
+  <div class="card" data-host="muse-share" data-game="defense" data-href="https://muse.ai/s/delta-defense-xrxo75qxlxcfxrgv/B-UEz9tHw4PoTwtBrLQS0PyyRvIIfmwrCylxE9bSqsw">
     <div class="cover">
       <img src="covers/defense.webp" alt="DELTA DEFENSE" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -284,14 +299,14 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA DEFENSE</h3>
       <p data-ar="دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود." data-en="Defend your base from zombies: earn gold, build walls, towers and soldiers.">دافع عن قاعدتك من الزومبي: اكسب ذهب وابني أسوار وأبراج وجنود.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <a class="play" href="https://muse.ai/s/delta-defense-xrxo75qxlxcfxrgv/B-UEz9tHw4PoTwtBrLQS0PyyRvIIfmwrCylxE9bSqsw"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
         <span class="meta" data-ar="ابني ودافع" data-en="Build &amp; defend">ابني ودافع</span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
-  <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-speed-xgxq76xexhcxjqwxu/7tW-d4nyc_86dktiZ2XANs903PWrES8QDpczMOzE87U">
+  <div class="card" data-host="muse-share" data-game="speed" data-href="https://muse.ai/s/delta-speed-xgxq76xexhcxjqwxu/7tW-d4nyc_86dktiZ2XANs903PWrES8QDpczMOzE87U">
     <div class="cover">
       <img src="covers/speed.webp" alt="DELTA SPEED" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -301,14 +316,14 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA SPEED</h3>
       <p data-ar="اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس." data-en="Train, get faster, fly through the rings and win trophies.">اتدرب وازيد سرعتك، وطير في الحلقات واكسب الكؤوس.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <a class="play" href="https://muse.ai/s/delta-speed-xgxq76xexhcxjqwxu/7tW-d4nyc_86dktiZ2XANs903PWrES8QDpczMOzE87U"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
         <span class="meta" data-ar="حلقات وكؤوس" data-en="Rings &amp; trophies">حلقات وكؤوس</span>
       </div>
     </div>
-  </a>
+  </div>
 
   <!-- host: muse.ai share link (internal note: move to Vercel later) -->
-  <a class="card" data-host="muse-share" href="https://muse.ai/s/delta-ninja-xbxm771o3y5jxf/45wjiKrTxC90272zEHAzdLiZeL3Z7TAPi2cLgIfLHvU">
+  <div class="card" data-host="muse-share" data-game="ninja" data-href="https://muse.ai/s/delta-ninja-xbxm771o3y5jxf/45wjiKrTxC90272zEHAzdLiZeL3Z7TAPi2cLgIfLHvU">
     <div class="cover">
       <img src="covers/ninja.webp" alt="DELTA NINJA" loading="lazy" width="800" height="1000">
       <span class="shine"></span>
@@ -318,11 +333,11 @@ footer a.phone svg{width:18px;height:18px}
       <h3>DELTA NINJA</h3>
       <p data-ar="اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار." data-en="Train and gain power, worlds, weapons, tournaments, flame form.">اتدرب واجمع قوة، عوالم وأسلحة وبطولات، واتحول لنينجا النار.</p>
       <div class="row">
-        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
+        <a class="play" href="https://muse.ai/s/delta-ninja-xbxm771o3y5jxf/45wjiKrTxC90272zEHAzdLiZeL3Z7TAPi2cLgIfLHvU"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg><span data-ar="العب الآن" data-en="Play now">العب الآن</span></span>
         <span class="meta" data-ar="قوة وبطولات" data-en="Power &amp; tournaments">قوة وبطولات</span>
       </div>
     </div>
-  </a>
+  </div>
 
 </main>
 
@@ -357,6 +372,55 @@ const io = new IntersectionObserver(entries=>{
 },{threshold:.12});
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
 setTimeout(()=>document.querySelectorAll('.card').forEach(c=>c.classList.add('in')),1600);
+</script>
+
+<script>
+const FB={apiKey:"AIzaSyA-wGaaJ0CdW1Lit6NHSc4HdNX1o1fn0Zw",db:"https://delta-games-oman-default-rtdb.firebaseio.com"};
+const T={ar:{avg:(a,c)=>c?`التقييم ${a} من 5 (${c} لاعب)`:'لسه مافيش تقييم، كن أول واحد',name:'اسمك',ph:'اكتب تعليقك عن اللعبة...',send:'ابعت التعليق',thanks:'شكرًا! اتسجل تقييمك ⭐',sent:'اتنشر تعليقك ✅',bad:'التعليق مرفوض: من غير روابط أو كلام خارج',wait:'استنى شوية قبل ما تبعت تاني',empty:'اكتب اسمك وتعليقك الأول'},en:{avg:(a,c)=>c?`Rated ${a} / 5 (${c} players)`:'No ratings yet, be first',name:'Your name',ph:'Write your comment...',send:'Post comment',thanks:'Thanks! Rating saved ⭐',sent:'Comment posted ✅',bad:'Rejected: no links or bad words',wait:'Wait a bit before posting again',empty:'Enter name and comment first'}};
+let token=null;
+async function auth(){ if(token) return token;
+ try{const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})});
+ const j=await r.json(); token=j.idToken||null;}catch(e){} return token;}
+async function fbGet(path){const t=await auth(); if(!t) return null;
+ try{const r=await fetch(`${FB.db}/${path}.json?auth=${t}`); return r.ok?await r.json():null;}catch(e){return null;}}
+async function fbPost(path,data){const t=await auth(); if(!t) return false;
+ try{const r=await fetch(`${FB.db}/${path}.json?auth=${t}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); return r.ok;}catch(e){return false;}}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BAD=['http','www.','.com','fuck','shit','كس','شرموط','خول','متناك'];
+const local={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+document.querySelectorAll('.card').forEach(card=>{
+ const g=card.dataset.game, box=document.createElement('div'); box.className='ratebox';
+ box.innerHTML=`<div class="stars">${[1,2,3,4,5].map(n=>`<button class="star" data-n="${n}" aria-label="${n}">★</button>`).join('')}</div><div class="avg"></div><div class="clist"></div><div class="cform"><input maxlength="30" class="cname"><textarea maxlength="300" rows="2" class="ctext"></textarea><button class="csend"></button><div class="msg"></div></div>`;
+ card.querySelector('.body').after(box);
+ const avgEl=box.querySelector('.avg'),list=box.querySelector('.clist'),msg=box.querySelector('.msg');
+ let ratings=local.get('dg_r_'+g,[]),comments=local.get('dg_c_'+g,[]);
+ function paint(){const c=ratings.length,a=c?(ratings.reduce((x,y)=>x+y,0)/c).toFixed(1):0;
+  avgEl.textContent=T[lang].avg(a,c);
+  box.querySelector('.cname').placeholder=T[lang].name; box.querySelector('.ctext').placeholder=T[lang].ph; box.querySelector('.csend').textContent=T[lang].send;
+  list.innerHTML=comments.slice(-20).reverse().map(x=>`<div class="comment"><b>${esc(x.name)}</b>: ${esc(x.text)}</div>`).join('');}
+ box._paint=paint; paint();
+ (async()=>{const r=await fbGet('hubRatings/'+g),c=await fbGet('hubComments/'+g);
+  if(r){ratings=Object.values(r).map(x=>x.stars).filter(n=>n>=1&&n<=5);local.set('dg_r_'+g,ratings);}
+  if(c){comments=Object.values(c).sort((a,b)=>a.ts-b.ts);local.set('dg_c_'+g,comments);}
+  paint();})();
+ box.querySelectorAll('.star').forEach(st=>st.onclick=async()=>{
+  const n=+st.dataset.n,last=local.get('dg_last_rate_'+g,0);
+  if(Date.now()-last<60000){msg.textContent=T[lang].wait;return;}
+  local.set('dg_last_rate_'+g,Date.now());
+  box.querySelectorAll('.star').forEach(x=>x.classList.toggle('on',+x.dataset.n<=n));
+  ratings.push(n);local.set('dg_r_'+g,ratings);paint();msg.textContent=T[lang].thanks;
+  fbPost('hubRatings/'+g,{stars:n,ts:Date.now()});});
+ box.querySelector('.csend').onclick=async()=>{
+  const name=box.querySelector('.cname').value.trim().slice(0,30),text=box.querySelector('.ctext').value.trim().slice(0,300);
+  if(!name||!text){msg.textContent=T[lang].empty;return;}
+  if(BAD.some(w=>(name+' '+text).toLowerCase().includes(w))){msg.textContent=T[lang].bad;return;}
+  if(Date.now()-local.get('dg_last_c',0)<30000){msg.textContent=T[lang].wait;return;}
+  local.set('dg_last_c',Date.now());
+  const item={name,text,ts:Date.now()};comments.push(item);local.set('dg_c_'+g,comments);paint();
+  box.querySelector('.ctext').value='';msg.textContent=T[lang].sent;
+  fbPost('hubComments/'+g,item);};
+});
+const _toggle=toggleLang; toggleLang=function(){_toggle();document.querySelectorAll('.ratebox').forEach(b=>b._paint&&b._paint());};
 </script>
 </body>
 </html>
